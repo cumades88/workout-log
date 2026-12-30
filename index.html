@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주 4회 운동 기록</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#c91f2c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="운동 기록">
+<meta name="claude:search" content="A Korean workout log for a four-day upper and lower body split based on GZCLP. Tap a condition button, then tick each set; rest timers start by themselves and weights go up slowly after repeated success. A button lightens the remaining sets mid-workout. Bold red header with a drawn, loaded barbell. Also: gym tracker, lifting log, progressive overload app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141313);--ink:light-dark(#171515,#f5f1ee);--soft:light-dark(#f1eeeb,#242120);--dim:light-dark(#635c58,#b5aca6);--red:light-dark(#c91f2c,#a51824);--blue:light-dark(#1b49c4,#7fa0ff);--onblue:light-dark(#fff,#10131f);--yel:#ffd21f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 'Gothic A1','Apple SD Gothic Neo',sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,8vw,48px);line-height:1.05;font-weight:900}h2{font-size:22px;font-weight:900}h3{font-size:19px;font-weight:900}
+button,input,select{font:inherit;font-weight:700;color:inherit;min-height:44px;border-radius:8px;border:0;background:var(--soft);padding:0 14px}
+button{cursor:pointer;touch-action:manipulation}input,select{width:100%;border:1.5px solid var(--dim)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.in{max-width:760px;margin:auto;padding-inline:16px}.dim{color:var(--dim);font-size:15px}.big{background:var(--ink);color:var(--bg);width:100%;min-height:56px;font-size:18px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>.g{flex:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{background:var(--red);color:#fff;padding-top:22px}#top p{margin-top:6px}#top svg{display:block;width:100%;height:auto;margin-top:8px}
+#cond{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-block:14px 20px}#cond button{min-height:76px;background:#fff;color:#171515;font-size:19px;font-weight:900;line-height:1.25;padding:6px}#cond small{display:block;font-size:13px;font-weight:500}
+.face{display:block;width:44px;height:44px;margin:4px auto 6px}.face{flex:none}summary .face{display:inline-block;width:24px;height:24px;margin:0 0 0 8px;vertical-align:middle}#cond .face{width:64px;height:64px}
+.feel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.feel button{padding:6px 4px 10px;border:3px solid transparent;background:var(--bg)}.feel .pick{border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}.note .row button:not(.on){background:var(--bg)}
+#light{background:var(--yel);color:#171515;width:100%;min-height:56px;font-size:17px;font-weight:900;margin-block:14px 18px}
+</style>
+<header id="top"></header>
+<style>
+#app{padding-block:22px 190px}#app section{padding-block:16px;border-bottom:1.5px solid var(--soft)}#app section.done{opacity:.6}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin-bottom:16px}.on{background:var(--ink);color:var(--bg)}
+.plan{list-style:none;margin:0;padding:0}.plan li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1.5px solid var(--soft)}.plan b{white-space:nowrap}
+.kg{font-size:30px;font-weight:900;line-height:1}.kg small{font-size:16px}.sets{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sets button{width:60px;height:60px;border-radius:50%;padding:0;background:none;border:2.5px solid var(--dim);font-size:20px;font-weight:900}.sets .ok{background:var(--blue);border-color:var(--blue);color:var(--onblue)}.sets .x{background:var(--red);border-color:var(--red);color:#fff}
+.sq{width:44px;padding:0;font-size:22px}.note{background:var(--soft);border-radius:10px;padding:16px;margin-bottom:20px}.note ul{margin:8px 0 12px;padding-left:20px}
+details{border-bottom:1.5px solid var(--soft)}summary{padding:13px 0;cursor:pointer;font-weight:700}.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:14px}label{font-size:14px;color:var(--dim)}label input,label select{color:var(--ink);font-size:16px}
+#app h2{margin:26px 0 8px}#app h2:first-child{margin-top:0}
+</style>
+<main id="app" class="in"></main>
+<style>
+#dock{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1.5px solid var(--soft);padding-bottom:env(safe-area-inset-bottom,0px)}
+#rest{background:var(--yel);color:#171515}#rest.over{background:#1b49c4;color:#fff}#rest .in{display:flex;align-items:center;gap:8px;padding-block:8px}#rest b{font-size:34px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}#rest span{flex:1;font-size:15px}#rest button{background:#171515;color:#fff}
+#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-block:7px}#tabs button{background:none}#tabs .on{background:var(--ink)}#sync{text-align:center;font-size:13px;color:var(--dim);padding-top:4px}[hidden]{display:none!important}
+</style>
+<div id="dock">
+<div id="rest" hidden><div class="in"><b id="clock" role="timer">0:00</b><span id="rlabel">휴식 중</span><button id="plus" data-a="plus">+30초</button><button id="stop" data-a="stop">끝</button></div></div>
+<p id="sync" role="status" hidden></p>
+<nav id="tabs" class="in"><button id="t-go" data-a="tab" data-v="go">운동</button><button id="t-log" data-a="tab" data-v="log">기록</button><button id="t-set" data-a="tab" data-v="set">설정</button></nav></div>
+<script>
+{
+/*LOGIC*/
+// 1단계 실패 → 2단계 → 3단계. 메인은 GZCLP 변형(3x5→4x3→5x2), 원본의 10x1과 5RM 테스트는 부상 위험 때문에 뺌
+const SCH={1:[[3,5],[4,3],[5,2]],2:[[3,10],[3,8],[3,6]],3:[[3,15]]};
+const near=(v,s)=>Math.max(0,+(Math.round(v/s)*s).toFixed(2));
+const plan=e=>{const[s,r]=SCH[e.t][e.stage];return[e.t>1&&e.sets||s,r]};
+const kg=(it,step)=>{if(it.b==null)return null;if(it.light)return Math.max(0,Math.min(near(it.b*.92,step),+(it.b-step).toFixed(2)));return it.up?+(it.b+step).toFixed(2):it.b};
+const lighten=it=>{const d=it.sets.filter(Boolean),left=it.full-d.length;if(!left||it.light)return;it.sets=d;it.light=true;it.n=d.length+Math.ceil(left/2)};
+const unlighten=it=>{it.light=false;it.n=it.full};
+// 운동 하나의 결과로 다음 무게를 정함. 가볍게 한 날과 덜 끝낸 운동은 올리지도 내리지도 않음
+const judge=(e,it,need)=>{
+  const o={...e,w:it.b},d=it.sets.filter(Boolean);
+  if(!d.length||it.light||it.block||it.b==null)return o;
+  if(d.some(s=>s.r==='x')){
+    if(it.up)return o;
+    o.ok=0;
+    if(e.stage<SCH[e.t].length-1)o.stage++;
+    else if(e.t<3){o.stage=0;o.w=near(it.b*.9,e.step)}
+    return o}
+  if(e.hold||it.hold||d.length<it.full||d.some(s=>s.w<it.b))return o;
+  o.ok++;if(o.ok>=need){o.ok=0;o.w=+(it.b+e.step).toFixed(2)}
+  return o};
+// 1RM 추정(Epley). 무거운 날은 1RM의 80%, 가벼운 날은 60%로 시작
+const oneRM=(w,r)=>r===1?w:w*(1+r/30);
+/*END*/
+const X=(n,t,o)=>({n,t,w:null,stage:0,ok:0,step:5,...o});
+const fresh=()=>({at:0,init:false,u5:true,rm:{},need:2,rest:{1:180,2:120,3:75},next:0,count:0,cur:null,last:null,sore:[],feel:'good',ask:false,wk:{y:0,up:[]},
+ ex:{inc1:X('인클라인 벤치프레스',1),inc2:X('인클라인 벤치프레스',2,{of:'inc1'}),ohp1:X('오버헤드 프레스',1),ohp2:X('오버헤드 프레스',2,{of:'ohp1'}),row:X('언더그립 바벨로우',2),dec:X('디클라인 머신',3),lat:X('랫풀다운 / 풀업',3),side:X('사이드 레터럴',3),
+ dl1:X('데드리프트',1),dl2:X('데드리프트',2,{sets:2,of:'dl1'}),sq1:X('스쿼트',1),sq2:X('스쿼트',2,{sets:2,of:'sq1'}),rear:X('후면 어깨',3),bi:X('이두 컬',3),tri:X('삼두 푸시다운',3),curl:X('레그컬',3)},
+ days:[{n:'상체 A',l:['inc1','row','ohp2','dec','lat','side']},{n:'하체 A',l:['dl1','sq2','rear','bi','tri','curl']},{n:'상체 B',l:['ohp1','row','inc2','dec','lat','side']},{n:'하체 B',l:['sq1','dl2','rear','bi','tri','curl']}]});
+// 예전 저장분은 단위를 5kg으로 바꾸고 무게는 아래쪽 5kg에 맞춤. 이미 끝낸 세트 기록은 그대로 둠
+const load5=o=>{const s={...fresh(),...o};if(o.u5)return s;const f=w=>w==null?w:w<5?w:Math.floor(w/5)*5;s.u5=true;for(const e of Object.values(s.ex)){e.step=5;e.w=f(e.w)}for(const c of[s.cur,s.last?.cur])for(const i of c?.items||[])i.b=f(i.b);if(s.last)for(const e of Object.values(s.last.before)){e.step=5;e.w=f(e.w)}s.wk={...s.wk,up:[]};if(s.last?.wk)s.last.wk.up=[];return s};
+const KEY='lift4',$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),copy=o=>JSON.parse(JSON.stringify(o));
+const TN={1:'메인',2:'보조',3:'마무리'},MN={good:'컨디션 좋음',mid:'컨디션 보통',bad:'가볍게'};
+let S=fresh(),L=[],tab='go',arm='',msg='';
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o){S=load5(o.S);L=o.L}}catch{}
+
+/* 저장: 이 기기 안에만. shortcut: 기기를 바꾸면 백업 글로 옮김, 여러 기기를 쓰게 되면 서버 저장으로 바꿀 것 */
+const say=t=>{$('sync').hidden=!t;$('sync').textContent=t};
+const save=()=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify({S,L}));say('')}catch{say('저장하지 못했어요. 창을 닫지 마세요.')}};
+navigator.storage?.persist?.().catch(()=>{});
+if(location.protocol==='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});
+
+/* 휴식 알람 */
+let ac,osc=[];
+const hush=()=>{for(const o of osc)try{o.stop()}catch{}osc=[]};
+function ring(){hush();try{if(navigator.audioSession)navigator.audioSession.type='ambient';/* 음악 앱을 멈추지 않고 위에 겹쳐 울림 */ac??=new AudioContext();ac.resume();const t=ac.currentTime+Math.max(0,(S.cur.end-Date.now())/1000);
+  for(const d of[0,.3,.6]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=d===.6?1175:880;g.gain.value=.35;o.connect(g).connect(ac.destination);o.start(t+d);o.stop(t+d+.18);osc.push(o)}}catch{}}
+// 앱이 보이는 동안 화면이 잠기지 않게 함. 폰이 거절하면(절전 모드 등) 다음 터치 때 다시 요청
+let lock,asking=false;async function awake(){if(document.hidden||asking||lock&&!lock.released)return;asking=true;try{lock=await navigator.wakeLock.request('screen')}catch{}asking=false}
+document.addEventListener('pointerdown',awake);
+function tick(){const end=S.cur?.end;$('rest').hidden=!end;if(!end)return;const s=Math.ceil((end-Date.now())/1000);
+  $('clock').textContent=s>0?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'0:00';$('rest').className=s>0?'':'over';const m=s>0?'휴식 중':'다음 세트 시작하세요';
+  if($('rlabel').textContent!==m){$('rlabel').textContent=m;if(s<=0&&s>-3)try{navigator.vibrate?.([200,100,200])}catch{}}}
+setInterval(tick,250);
+
+/* 화면 */
+const PL=[[20,'#2456d8',150],[15,'#ffd21f',132],[10,'#23934f',108],[5,'#fff',78],[2.5,'#171515',62],[1.25,'#b9b3ae',48]];
+function bar(w){let left=(w-20)/2,x=118,out='';const got=[];
+  for(const[p,c,h]of PL)while(left>=p-.001&&x<430){left-=p;got.push(p);const t=p>=10?28:p>=5?20:14;out+=`<rect x="${x}" y="${84-h/2}" width="${t}" height="${h}" rx="4" fill="${c}"/><rect x="${x+t-5}" y="${84-h/2}" width="5" height="${h}" rx="2.5" fill="#000" opacity=".2"/>`;x+=t+3}
+  return[`<svg viewBox="0 0 480 168" role="img" aria-label="한쪽 원판 ${got.join(', ')||'없음'}"><rect y="79" width="104" height="10" fill="#d9d5d1"/><rect y="86" width="104" height="3" fill="#8f8985"/><rect x="104" y="66" width="12" height="36" rx="3" fill="#eeeae6"/><rect x="116" y="74" width="364" height="20" fill="#d9d5d1"/><rect x="116" y="88" width="364" height="6" fill="#8f8985"/>${out}</svg>`,w<20?'빈 봉보다 가벼운 무게':got.length?'한쪽에 '+got.join(' + '):'빈 봉']}
+const top=(h,p,extra='')=>$('top').innerHTML=`<div class="in"><h1>${h}</h1><p>${p}</p>${extra}</div>`;
+// 주말에 고른 부위와 이름으로 이어지는 운동은 다음 점검까지 증량을 멈춤
+const PART={'허리(디스크 포함)':/데드|스쿼트|로우/,'고관절':/데드|스쿼트/,'어깨':/벤치|프레스|디클라인|레터럴|어깨/,'무릎':/스쿼트|레그|런지/};
+const sore=n=>S.sore.some(p=>PART[p].test(n)),blk=n=>/데드/.test(n)&&S.sore.some(p=>/허리|고관절/.test(p));
+const face=k=>{const[c,m]={good:['#2fae5b','<path d="M13 28q9 10 18 0" />'],mid:['#ffd21f','<path d="M14 30h16"/>'],bad:['#e5383b','<path d="M13 33q4-6 9-2t9-2M9 16l8-5M35 16l-8-5"/>']}[k];return`<svg class="face" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="${c}"/><g fill="none" stroke="#171515" stroke-width="3" stroke-linecap="round">${m}</g><circle cx="15" cy="19.5" r="2.6" fill="#171515"/><circle cx="29" cy="19.5" r="2.6" fill="#171515"/></svg>`};
+const feel=on=>`<div class="feel">${[['good','괜찮아요'],['mid','신경 쓰여요'],['bad','아파요']].map(([k,n])=>`<button id="f-${k}" data-a="feel" data-v="${k}" class="${on&&S.feel===k?'pick':''}" aria-pressed="${on&&S.feel===k}">${face(k)}${n}</button>`).join('')}</div>`+
+ (S.feel==='good'?'':`<h3>어디가요?</h3><div class="row" style="margin:10px 0">${Object.keys(PART).map((p,i)=>`<button id="q${i}" data-a="part" data-v="${p}" class="${S.sore.includes(p)?'on':''}" aria-pressed="${S.sore.includes(p)}">${p}</button>`).join('')}</div><p class="dim" style="margin-bottom:12px">${S.feel==='bad'?'그 부위 운동은 다음 점검까지 가볍게 시작해요. 아픈 게 계속되면 진료부터 받으세요.':'그 부위 운동은 다음 점검까지 무게를 올리지 않아요. 몇 주 계속되면 진료를 받아 보세요.'}</p>`);
+const wt=w=>w==null?'무게 입력 전':w+' kg';
+let dirty=false;
+function draw(){dirty=false;
+  const bk=$('bk')?.value??'',open=[...document.querySelectorAll('details[open]')].map(d=>d.id),f=document.activeElement?.id;
+  for(const t of['go','log','set'])$('t-'+t).className=t===tab?'on':'';
+  ({go:S.cur?work:S.init||S.count?home:welcome,log:logs,set:setup})[tab]();
+  for(const i of open)if($(i))$(i).open=true;
+  if($('bk'))$('bk').value=bk;
+  if(f&&document.activeElement===document.body)$(f)?.focus({preventScroll:true});tick()}
+const rmLine=id=>{const m=S.rm[id];if(!(m?.w>0&&m?.r>0))return'무게와 횟수를 넣으면 계산돼요';const t=Object.values(S.ex).find(x=>x.of===id),v=oneRM(m.w,m.r);return`1RM 약 ${Math.round(v)} kg. 무거운 날 ${near(v*.8,S.ex[id].step)}${t?`, 가벼운 날 ${near(v*.6,t.step)}`:''} kg`};
+const rmBox=()=>`<p class="dim">최근에 자세가 안 무너지고 든 무게와 횟수를 넣으세요. 봉 무게도 포함이에요. 1RM을 이미 알면 횟수에 1을 넣으면 돼요. 최대 무게를 새로 시험할 필요는 없어요.</p>`+[...new Set(S.days.flatMap(d=>d.l))].filter(id=>S.ex[id].t===1).map(id=>{const m=S.rm[id]||{},e=S.ex[id];return`<div style="padding:14px 0;border-bottom:1.5px solid var(--soft)"><h3>${esc(e.n)}</h3><div class="f" style="padding:6px 0">${num('mw-'+id,m.w,'rmw','든 무게(kg)',`data-v="${id}"`)}${num('mr-'+id,m.r,'rmr','횟수(1~12)',`data-v="${id}" max="12"`)}</div><p id="mo-${id}" role="status" style="font-weight:700">${rmLine(id)}</p></div>`}).join('');
+const setRM=(id,k,x)=>{const m=S.rm[id]??={};m[k]=x>0?k==='r'?Math.min(12,Math.max(1,Math.round(x))):Math.min(500,x):null;$('mo-'+id).textContent=rmLine(id);if(!m.w||!m.r)return;
+  const v=oneRM(m.w,m.r);for(const[i,e]of Object.entries(S.ex))if(i===id||e.of===id)Object.assign(e,{w:near(v*(i===id?.8:.6),e.step),ok:0,stage:0})};
+function welcome(){const all=[...new Set(S.days.flatMap(d=>d.l))].map(id=>[id,S.ex[id]]).filter(([,e])=>!e.of),box=()=>`<div class="f">${all.filter(([,e])=>e.t>1).map(([id,e])=>num('i-'+id,e.w,'w',esc(e.n)+' (kg)',`data-v="${id}"`)).join('')}</div>`;
+  top('처음 한 번만 정해요','최근에 든 무게와 횟수만 넣으면 끝이에요.','<div style="height:22px"></div>');
+  $('app').innerHTML=`<h2>메인 운동 1RM</h2>${rmBox()}
+  <h2>보조와 마무리</h2><p class="dim" style="margin-bottom:12px">언더그립 바벨로우는 10회, 나머지는 15회를 편하게 채우는 무게예요. 모르면 비워두세요. 그 운동을 하는 날 다시 물어봐요.</p>${box()}
+  <button id="init" class="big" data-a="init">이대로 시작하기</button><p class="dim" style="margin-top:12px">운동 구성, 휴식 시간, 증량 속도는 이미 맞춰져 있어요. 바꾸고 싶을 때만 설정에서 고치세요.</p>`}
+function home(){const d=S.days[S.next],m=S.ex[d.l[0]],b=m?.t===1&&m.w!=null?bar(m.w):null;
+  top(esc(d.n),`${S.count+1}번째 운동. 컨디션만 누르면 바로 시작돼요.`,(b?b[0]+`<p>${esc(m.n)} ${m.w} kg, ${b[1]}</p>`:'')+`<div id="cond">${[['good','좋음','한 단계 더'],['mid','보통','계획대로'],['bad','안 좋음','무게와 세트 줄임']].map(([k,n,s])=>`<button id="c-${k}" data-a="start" data-v="${k}">${face(k)}${n}<small>${s}</small></button>`).join('')}</div>`);
+  const l=S.last;
+  $('app').innerHTML=(S.ask?`<div class="note"><h3>한 주 끝! 몸은 어때요?</h3>${feel(S.feel!=='good')}${S.feel==='good'?'':`<button id="askok" class="big" data-a="asked" ${S.sore.length?'':'disabled'}>확인</button>`}</div>`:'')+(l?`<div class="note"><h3>${esc(l.t)}</h3>${l.ch.length?`<ul>${l.ch.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:'<p style="margin:8px 0 12px">무게는 그대로예요. 오늘 한 만큼 기록은 쌓였어요.</p>'}<div class="row"><button id="undo" data-a="undo">방금 운동 다시 열기</button><button id="hide" data-a="hide">닫기</button></div></div>`:'')+
+  `<div class="days">${S.days.map((x,i)=>`<button id="d${i}" data-a="day" data-v="${i}" class="${i===S.next?'on':''}" aria-pressed="${i===S.next}">${esc(x.n)}</button>`).join('')}</div>
+  <ul class="plan">${d.l.map(i=>{const e=S.ex[i],[s,r]=plan(e);return`<li><span>${esc(e.n)}<br><span class="dim">${TN[e.t]} ${s}세트 × ${r}회</span></span><b>${wt(e.w)}</b></li>`}).join('')}</ul>`}
+function work(){const c=S.cur,all=c.items.reduce((a,i)=>a+i.n,0),dn=c.items.reduce((a,i)=>a+i.sets.filter(Boolean).length,0),bad=c.mode==='bad';
+  top(esc(c.n),`${MN[c.mode]}, ${all}세트 중 ${dn}세트 완료`,`<button id="light" data-a="light">${bad?'원래 계획으로 되돌리기':'몸이 별로예요. 남은 세트 가볍게'}</button>`);
+  $('app').innerHTML=c.items.map((it,k)=>{const e=S.ex[it.id],w=kg(it,e.step),fin=it.sets.filter(Boolean).length>=it.n;
+   return`<section class="${fin?'done':''}"><div class="row"><div class="g"><h3>${esc(e.n)}</h3><p class="dim">${TN[e.t]} ${it.n}세트 × ${it.r}회${it.light?', 가볍게':''}${it.block?', 블록 풀':''}${it.hold?', 이번 주 증량 쉼':''}</p></div>
+   ${w==null?'':`<button class="sq" id="m${k}" data-a="less" data-v="${k}" aria-label="${esc(e.n)} 무게 내리기">−</button><span class="kg">${w}<small> kg</small></span><button class="sq" id="p${k}" data-a="more" data-v="${k}" aria-label="${esc(e.n)} 무게 올리기">+</button>`}</div>
+   ${w==null?`<label style="display:block;margin-top:10px">평소 이 횟수로 드는 무게(kg). 처음 한 번만 넣어요<input id="w${k}" data-c="first" data-v="${k}" type="number" inputmode="decimal" min="0" max="500" step="any"></label>`:
+   (e.t===1&&!fin&&w>20?`<p class="dim" style="margin-top:8px">워밍업: 빈 봉 10회${[[.5,5],[.75,3]].filter(([p])=>w*p>22).map(([p,r])=>`, ${near(w*p,5)}kg ${r}회`).join('')}</p>`:'')+
+   `<div class="sets">${Array.from({length:it.n},(_,j)=>{const s=it.sets[j];return`<button id="s${k}-${j}" data-a="set" data-v="${k}" data-j="${j}" class="${s?s.r:''}" aria-label="${esc(e.n)} ${j+1}세트 ${s?s.r==='ok'?'성공':'실패':'아직'}">${s?s.r==='ok'?'✓':'✕':it.r}</button>`}).join('')}</div>
+   <div class="row" style="margin-top:12px">${fin&&!it.light?'':`<button id="l${k}" data-a="one" data-v="${k}">${it.light?'이 운동 원래대로':'이 운동만 가볍게'}</button>`}${blk(e.n)||it.block?`<button id="b${k}" data-a="block" data-v="${k}" aria-pressed="${!!it.block}">${it.block?'바닥 데드로 되돌리기':'오늘 신경 쓰임, 블록 풀로'}</button>`:''}<button id="h${k}" data-a="hold" data-v="${k}" aria-pressed="${!!e.hold}">${e.hold?'무게 고정 중, 풀기':'무게 고정'}</button></div>${it.block?'<p class="dim" style="margin-top:10px">바를 블록이나 랙에 올려 무릎 높이에서 시작하세요. 오늘은 증량에 넣지 않아요. 아프거나 다리가 저리면 바로 멈추세요.</p>':''}`}</section>`}).join('')+
+   `<p class="dim" style="margin:16px 0">한 번 누르면 성공, 두 번이면 실패, 세 번이면 지워져요. 찌르는 듯한 통증이 있으면 그 운동은 비워두고 넘어가세요.</p><button id="fin" class="big" data-a="finish">운동 끝내기</button><button id="cancel" data-a="cancel" style="width:100%;margin-top:10px">${arm==='cancel'?'한 번 더 누르면 기록 없이 취소돼요':'오늘 운동 취소'}</button>`}
+function logs(){const t1=Object.entries(S.ex).filter(([,e])=>e.t===1);
+  top(`${S.count}번 쌓였어요`,'빨간 날도 해냈으면 성공. 증량에만 안 들어가요.','<div style="height:22px"></div>');
+  $('app').innerHTML=!L.length?'<h2>아직 기록이 없어요</h2><p class="dim">첫 운동을 끝내면 날짜와 무게가 여기에 남아요.</p>':
+  `<h2>메인 운동 변화</h2><ul class="plan">${t1.map(([id,e])=>{const a=L.flatMap(l=>l.items.filter(i=>i.id===id));return`<li><span>${esc(e.n)}</span><b>${a.length?`${a[0].b} → ${e.w} kg`:'기록 전'}</b></li>`}).join('')}</ul><h2>운동 기록</h2>`+
+  [...L].reverse().slice(0,200).map(l=>`<details id="g${+l.id}"><summary>${new Date(+l.id).toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'})} ${esc(l.n)} <span class="dim">${l.items.some(i=>i.sets.some(s=>s.r==='x'))?'실패한 세트 있음':'성공'}</span>${face(MN[l.mode]?l.mode:'mid')}</summary><ul class="plan">${l.items.map(i=>`<li><span>${esc(i.n)}</span><b>${i.sets.map(s=>esc(s.w)+(s.r==='x'?'✕':'')).join(' · ')} kg</b></li>`).join('')}</ul></details>`).join('')}
+const num=(id,v,c,l,o='')=>`<label>${l}<input id="${id}" data-c="${c}" type="number" inputmode="decimal" min="0" step="any" value="${v??''}" ${o}></label>`;
+function setup(){top('설정','한 번 정해두면 다시 안 와도 돼요.','<div style="height:22px"></div>');
+  $('app').innerHTML=`<h2>몸 상태</h2><p class="dim">${S.days.length}번 운동해 한 주가 끝날 때마다 앱이 물어봐요.</p>${feel(true)}<h2>1RM 표</h2><details id="rmd"><summary>1RM으로 시작 무게 다시 잡기</summary>${rmBox()}</details><h2>증량과 휴식</h2><div class="f">${num('need',S.need,'need','몇 번 연속 성공하면 올릴까요')}${[1,2,3].map(t=>num('r'+t,S.rest[t],'rest',TN[t]+' 휴식(초)',`data-v="${t}"`)).join('')}</div>`+
+  S.days.map((d,i)=>`<h2>${esc(d.n)}</h2>`+d.l.map((id,k)=>{const e=S.ex[id],v=`data-v="${id}"`;return`<details id="e${i}-${id}"><summary>${esc(e.n)} <span class="dim">${TN[e.t]}, ${wt(e.w)}</span></summary><div class="f">
+   <label>이름<input id="n${i}-${id}" data-c="name" ${v} maxlength="40" value="${esc(e.n)}"></label>${num(`w${i}-${id}`,e.w,'w','지금 무게(kg)',v)}${num(`u${i}-${id}`,e.step,'step','올리는 단위(kg)',v)}${e.t>1?num(`s${i}-${id}`,plan(e)[0],'sets','세트 수',v):''}</div>
+   <div class="row" style="padding-bottom:14px"><button id="up${i}-${id}" data-a="up" data-v="${i}" data-j="${k}" ${k?'':'disabled'}>위로</button><button id="rm${i}-${id}" data-a="rm" data-v="${i}" data-j="${k}" ${d.l.length<2?'disabled':''}>${arm===`rm${i}-${id}`?'한 번 더 누르면 빠져요':'이 날에서 빼기'}</button></div></details>`}).join('')+
+   `<details id="add${i}"><summary>+ 운동 추가</summary><div class="f"><label>이름<input id="an${i}" maxlength="40"></label><label>종류<select id="at${i}"><option value="3">마무리 3×15</option><option value="2">보조 3×10</option><option value="1">메인 3×5</option></select></label></div><button data-a="add" data-v="${i}" id="ab${i}" style="margin-bottom:14px">${esc(d.n)}에 추가</button></details>`).join('')+
+   `<p class="dim" style="margin-top:16px">같은 이름과 종류의 운동은 두 날이 무게를 함께 써요. 무게 고정을 켠 운동은 성공해도 올라가지 않아요. 운동 화면에서 켜고 꺼요. 운동 중에 바꾼 구성은 다음 운동부터 적용돼요.</p>${S.count||S.cur?'':'<button id="again" data-a="again" style="margin-top:14px">처음 세팅 다시 하기</button>'}<h2>백업</h2><p class="dim">기록은 이 기기에만 있어요. 폰을 바꾸거나 앱을 지우기 전에 복사해 두세요.</p><div class="row" style="margin-top:10px"><button id="cp" data-a="copy">기록 복사</button><input id="bk" class="g" style="width:auto" aria-label="백업 글" placeholder="백업 글 붙여넣기"><button id="ld" data-a="load">불러오기</button></div><p role="status" style="margin-top:10px">${msg}</p>`}
+const wkb=(it,before,e)=>it.b===before[it.id].w?e.w:it.b;
+const first=(id,w)=>{const e=S.ex[id];e.w=w;if(e.t===1)for(const x of Object.values(S.ex))if(x.of===id&&x.w==null)x.w=near(w*.75,x.step)};
+const A={
+ init:()=>{S.init=true;save();scrollTo(0,0)},again:()=>{S.init=false;S.count||(tab='go');save();scrollTo(0,0)},
+ tab:v=>{tab=v;scrollTo(0,0)},day:v=>{S.next=+v;save()},hide:()=>{S.last=null;save()},
+ start:v=>{const d=S.days[S.next];S.last=null;S.cur={day:S.next,n:d.n,mode:v,end:0,items:d.l.map(id=>{const e=S.ex[id],[n,r]=plan(e);const it={id,b:e.w,n,full:n,r,up:v==='good'&&e.t<3&&!e.hold&&!sore(e.n),hold:sore(e.n),light:false,sets:[]};if(v==='bad'||S.feel==='bad'&&it.hold)lighten(it);return it})};save();awake();scrollTo(0,0)},
+ light:()=>{const c=S.cur;if(c.mode==='bad'){c.items.forEach(unlighten);c.mode='mid';c.items.forEach(i=>i.up=false)}else{c.items.forEach(lighten);c.mode='bad'}save()},
+ one:v=>{const i=S.cur.items[v];i.light?unlighten(i):lighten(i);save()},
+ feel:v=>{S.feel=v;if(v==='good'){S.sore=[];S.ask=false}save()},part:v=>{S.sore=S.sore.includes(v)?S.sore.filter(p=>p!==v):[...S.sore,v];save()},asked:()=>{S.ask=false;save()},block:v=>{const i=S.cur.items[v];i.block=!i.block;save()},
+ copy:async()=>{try{await navigator.clipboard.writeText(JSON.stringify({S,L}));msg='복사했어요. 메모 앱 같은 곳에 붙여 두세요.'}catch{msg='복사가 막혔어요.'}draw()},
+ load:()=>{try{const o=JSON.parse($('bk').value);if(!o.S.days||!o.S.ex||!Array.isArray(o.L))throw 0;if(arm!=='load'){arm='load';return void(msg='지금 기록이 백업으로 바뀌어요. 한 번 더 누르세요.')}arm='';S=load5(o.S);L=o.L;save();msg='불러왔어요.';$('bk').value=''}catch{msg='백업 글이 아니에요. 전체를 다시 붙여 넣어 주세요.'}},
+ hold:v=>{const it=S.cur.items[v],e=S.ex[it.id];e.hold=!e.hold;if(e.hold)it.up=false;save()},
+ less:v=>{const i=S.cur.items[v];i.b=Math.max(0,+(i.b-S.ex[i.id].step).toFixed(2));save()},
+ more:v=>{const i=S.cur.items[v];i.b=+(i.b+S.ex[i.id].step).toFixed(2);save()},
+ set:(v,j)=>{const it=S.cur.items[v],e=S.ex[it.id],s=it.sets[j];
+  if(!s){it.sets[j]={r:'ok',w:kg(it,e.step)};S.cur.end=Date.now()+S.rest[e.t]*1000;ring()}else if(s.r==='ok')s.r='x';else it.sets[j]=null;
+  for(let q=0;q<it.sets.length;q++)it.sets[q]??=null;save()},
+ plus:()=>{S.cur.end=Math.max(S.cur.end,Date.now())+30000;ring();save()},stop:()=>{S.cur.end=0;hush();save()},
+ cancel:()=>{if(arm!=='cancel'){arm='cancel';return}arm='';S.cur=null;hush();save();awake()},
+ finish:()=>{const c=S.cur;if(!c.items.some(i=>i.sets.some(Boolean))){arm='cancel';return}
+  const id=Date.now(),before=copy(S.ex),wk=copy(S.wk),orig=copy(c),ch=[];c.end=0;hush();
+  if(S.count%S.days.length===0)S.wk={y:0,up:[]};
+  if(c.mode==='mid')S.wk.y++;
+  // 노랑이 한 주에 두 번을 넘으면 그 주 증량을 쉼: 이번 주에 오른 무게도 되돌리고, 연속 성공은 한 번 남은 상태로 둠
+  const rest=S.wk.y>2;
+  if(rest){for(const u of S.wk.up.reverse()){const e=S.ex[u.id];if(e.w===u.to){e.w=u.from;e.ok=S.need-1}}S.wk.up=[];ch.push(`이번 주 노랑 ${S.wk.y}번, 증량은 다음 주로 미뤘어요`)}
+  for(const it of c.items){const e=S.ex[it.id];if(rest&&!it.hold){const i=wkb(it,before,e);it.b=i;it.hold=true}const o=judge(e,it,S.need);S.ex[it.id]=o;if(o.w>it.b)S.wk.up.push({id:it.id,from:it.b,to:o.w});const nm=`${e.n}(${TN[e.t]})`;
+   if(it.b!=null&&o.w!==it.b)ch.push(`${nm}: 다음엔 ${o.w} kg`);else if(o.stage!==e.stage){const[a,b]=plan(o);ch.push(`${nm}: 무게 그대로 ${a}세트 × ${b}회로`)}}
+  L.push({id,n:c.n,mode:c.mode,items:c.items.filter(i=>i.sets.some(Boolean)).map(i=>({id:i.id,n:S.ex[i.id].n,b:i.b,sets:i.sets.filter(Boolean)}))});
+  S.last={t:`${c.n} 완료`,ch,id,before,wk,cur:orig};S.cur=null;S.count++;S.ask=S.count%S.days.length===0;S.next=(c.day+1)%S.days.length;save();awake();scrollTo(0,0)},
+ undo:()=>{const l=S.last;Object.assign(S.ex,l.before);S.wk=l.wk??S.wk;S.cur=l.cur;S.next=l.cur.day;S.count--;S.ask=false;S.last=null;L=L.filter(x=>x.id!==l.id);save();awake()},
+ up:(v,j)=>{const l=S.days[v].l;[l[j-1],l[j]]=[l[j],l[j-1]];save()},
+ rm:(v,j)=>{const l=S.days[v].l,k=`rm${v}-${l[j]}`;if(arm!==k){arm=k;return}arm='';l.splice(j,1);save()},
+ add:v=>{const n=$('an'+v).value.trim(),t=+$('at'+v).value;if(!n)return $('an'+v).focus();const l=S.days[v].l;let id=Object.keys(S.ex).find(k=>S.ex[k].n===n&&S.ex[k].t===t);if(!id){id='x'+Date.now();S.ex[id]=X(n,t)}if(!l.includes(id))l.push(id);save()}};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(!['cancel','rm','load'].includes(a))arm='';msg='';A[a](b.dataset.v,+b.dataset.j);draw()});
+const C={
+ rmw:(v,x)=>setRM(v,'w',x),rmr:(v,x)=>setRM(v,'r',x),
+ first:(v,x)=>{const it=S.cur.items[v];if(!(x>0))return;first(it.id,x);for(const i of S.cur.items)i.b??=S.ex[i.id].w},
+ need:(_,x)=>S.need=Math.min(10,Math.max(1,Math.round(x)||2)),rest:(v,x)=>S.rest[v]=Math.min(900,Math.max(10,Math.round(x)||90)),
+ name:(v,_,s)=>{if(s.trim())S.ex[v].n=s.trim()},w:(v,x,s)=>s===''?S.ex[v].w=null:x>=0&&first(v,x),step:(v,x)=>{if(x>0)S.ex[v].step=x},sets:(v,x)=>S.ex[v].sets=Math.min(8,Math.max(1,Math.round(x)||3))};
+document.addEventListener('change',ev=>{const i=ev.target,c=i.dataset.c;if(!c)return;C[c](i.dataset.v,+i.value,i.value);save();
+ dirty=true});
+// 다음 칸을 입력하는 중에는 다시 그리지 않음. 그리면 키보드가 닫히고 쓰던 숫자가 사라짐
+document.addEventListener('focusout',()=>setTimeout(()=>{if(dirty&&!/INPUT|SELECT/.test(document.activeElement?.tagName))draw()},250));
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT')ev.target.blur()});
+draw();awake();
+}
+</script></body></html>
